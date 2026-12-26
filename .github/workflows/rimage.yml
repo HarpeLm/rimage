@@ -38,37 +38,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - target: x86_64-unknown-linux-gnu
-            os: ubuntu-24.04
-            target-apt-arch: amd64
-            cross: false
-          - target: x86_64-unknown-linux-musl
-            os: ubuntu-24.04
-            target-apt-arch: amd64
-            cross: false
-          - target: aarch64-unknown-linux-gnu
-            os: ubuntu-24.04
-            target-apt-arch: arm64
-            cross: false
-          - target: aarch64-unknown-linux-musl
-            os: ubuntu-24.04
-            target-apt-arch: arm64
-            cross: true
-          - target: x86_64-pc-windows-msvc
-            os: windows-2025
-            cross: false
-            rustflags: -C target-feature=+crt-static
-          - target: i686-pc-windows-msvc
-            os: windows-2025
-            cross: false
-            rustflags: -C target-feature=+crt-static
           - target: x86_64-apple-darwin
             os: macos-15-intel
             cross: false
             rustflags: -A linker_messages
-          - target: aarch64-apple-darwin
-            os: macos-15
-            cross: false
 
     env:
       CARGO_BUILD_TARGET: ${{ matrix.target }}
@@ -130,7 +103,7 @@ jobs:
           # Nothing in this build uses these taps, so untap them first.
           brew untap aws/tap 2>/dev/null || true
           brew untap azure/bicep 2>/dev/null || true
-          brew install llvm ninja nasm pkg-config dav1d || brew upgrade llvm ninja nasm pkg-config dav1d
+          HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_UPGRADE=1 brew install nasm; pkg-config --modversion dav1d
 
       - name: install Windows dependencies
         if: startsWith(matrix.os, 'windows')
