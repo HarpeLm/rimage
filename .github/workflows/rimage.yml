@@ -120,10 +120,7 @@ jobs:
           "PKG_CONFIG_PATH=$env:VCPKG_INSTALLATION_ROOT\installed\$triplet\lib\pkgconfig" >> $env:GITHUB_ENV
 
       - name: install Rust toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@v1
-        with:
-          cache: true
-          target: ${{ matrix.target }}
+        run: rustup update stable && rustup default stable && rustc -vV
 
       - name: set up QEMU for cross emulation
         if: matrix.cross
