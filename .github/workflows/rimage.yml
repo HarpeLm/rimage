@@ -296,3 +296,4 @@ jobs:
         run: |
           set -euo pipefail
           cargo check --all-features
+# run on the fork
